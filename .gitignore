@@ -1,0 +1,19 @@
+# --- Go Binaries ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+test # In case you name a binary 'test'
+unit-converter # Linux/Mac binary name
+
+# --- OS Specific ---
+.DS_Store     # Mac
+Thumbs.db     # Windows
+
+# --- Editor/IDE Settings ---
+.vscode/
+.idea/
+
+# --- Dependency Directories (Optional) ---
+vendor/

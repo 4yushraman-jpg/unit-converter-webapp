@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Go Unit Converter</title>
+    <style>
+        body { font-family: sans-serif; max-width: 400px; margin: 50px auto; padding: 20px; text-align: center; }
+        input, select, button { padding: 10px; margin: 10px 0; width: 100%; box-sizing: border-box; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; color: #333; }
+    </style>
+</head>
+<body>
+    <h1>⚖️ Unit Converter</h1>
+
+    <input type="number" id="inputValue" placeholder="Enter value..." />
+
+    <select id="type">
+        <option value="Length">Length</option>
+        <option value="Weight">Weight</option>
+        <option value="Temperature">Temperature</option>
+    </select>
+
+    <div style="display: flex; gap: 10px;">
+        <input type="text" id="fromUnit" placeholder="From (e.g. meter)" />
+        <input type="text" id="toUnit" placeholder="To (e.g. foot)" />
+    </div>
+
+    <button onclick="convert()">Convert</button>
+
+    <div id="result"></div>
+
+    <script>
+        async function convert() {
+            const data = {
+                type: document.getElementById("type").value,
+                input_value: parseFloat(document.getElementById("inputValue").value),
+                from: document.getElementById("fromUnit").value,
+                to: document.getElementById("toUnit").value
+            };
+
+            try {
+                // 1. Send the POST request to our Go server
+                const response = await fetch("http://localhost:8080/convert", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(data)
+                });
+
+                // 2. Read the JSON response
+                const result = await response.json();
+
+                // 3. Update the UI
+                if (response.ok) {
+                    document.getElementById("result").innerText = 
+                        `Result: ${result.result} ${result.unit}`;
+                } else {
+                    document.getElementById("result").innerText = "Error: " + result;
+                }
+            } catch (error) {
+                console.error("Error:", error);
+                document.getElementById("result").innerText = "Failed to reach server.";
+            }
+        }
+    </script>
+</body>
+</html>
